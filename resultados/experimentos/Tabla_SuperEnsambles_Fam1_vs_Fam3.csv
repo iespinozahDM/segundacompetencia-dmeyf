@@ -1,0 +1,5 @@
+Modelo,Ganancia_M,Envios_Opt,Gan_10500_M,Gan_11000_M,Gan_11500_M,Gan_12000_M,Gan_12500_M
+Super-Ensamble Fam1 (100 mod),513.29,12221,502.63,507.92,511.36,512.85,512.35
+Super-Ensamble Fam3 + Lag3 (100 mod),512.45,11943,508.46,507.58,509.51,512.42,510.01
+Híbrido Probabilidad (200 mod),512.93,11145,509.99,512.91,510.79,510.38,511.94
+Híbrido Ranking (200 mod),513.08,11132,509.58,512.91,511.26,510.74,512.18
