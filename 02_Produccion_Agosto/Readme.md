@@ -24,3 +24,10 @@ Generar las predicciones definitivas de abandono (`BAJA+2`) sobre los `164.647` 
 3. **Exportación Verificada (`espinozaherrera.csv`):**
    * Archivo final con encabezado `numero_de_cliente` y los **`11.200` clientes** de mayor riesgo en `202108` (`probabilidad >= 0,26057`), auditado contra el padrón crudo de agosto.
 
+## Instrucciones de Reproducción (Orden de Ejecución)
+
+1. **Precondición:** Contar con el dataset `competencia_02.csv.gz` en el directorio configurado en los archivos `.yaml` (`directorios$datasets`).
+2. **Paso 1 — Entrenar Fam 1 (`100` modelos):** Ejecutar `02_Produccion_Agosto/wf_rare_fam1_agosto.ipynb` (utiliza `config_fam1_agosto.yaml`). Genera las carpetas `fam1_agosto_15m_avghist_rep01` a `rep10`.
+3. **Paso 2 — Entrenar Fam 3 (`100` modelos):** Ejecutar `02_Produccion_Agosto/wf_rare_fam3_agosto.ipynb` (utiliza `config_fam1_agosto.yaml`). Genera las carpetas `fam3_agosto_15m_avghist_lag3_rep01` a `rep10`.
+4. **Paso 3 — Entrenar Fam 4 EPIC (`512` modelos):** Ejecutar `02_Produccion_Agosto/wf_epic_fam4.ipynb` (utiliza `config_epic_agosto.yaml`). Genera las carpetas `fam4_epic_agosto_rep01` a `rep04`.
+5. **Paso 4 — Consolidación y Exportación Final:** Ejecutar `02_Produccion_Agosto/consolidacion_y_entrega_202108.R`. Lee las 24 carpetas generadas, calcula el Super-Ensamble Tri-Familia ponderado (`712` modelos) y exporta `entrega_final_202108/espinozaherrera.csv` (`11.200` clientes).
