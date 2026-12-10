@@ -1,0 +1,64 @@
+directorios:
+  datasets: "/home/ds/buckets/b1/datasets"
+  exp: "/home/ds/buckets/b1/exp"
+
+training:
+  semillas_primigenias: [111119, 444449, 123457, 345673, 314159, 154873, 294001, 467927, 613829, 859433]
+  train: [201903, 201904, 201905, 201906, 201907, 201908, 201909, 201910, 201911, 201912, 202102]
+  validate: [202104]
+  train_final: [201903, 201904, 201905, 201906, 201907, 201908, 201909, 201910, 201911, 201912, 202102, 202103, 202104]
+  future: [202106]
+  undersampling: 0.10
+  undersampling_final: 0.10
+  hp_conversion: true
+  training_pct: 70
+  cortes: !expr seq(from = 9000, to = 15000, by = 500)
+  semillas_finales: 10
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]
+
+bayesian:
+  exp_name: "fam1_churn13_avghist"
+  kmaldicion: 3
+  ksemillerio: 10
+  iteraciones: 4
+  init: 8
+
+lgbm:
+  hs:
+    learning_rate: !expr paradox::p_dbl(lower = 0.1, upper = 1.5)
+    min_sum_hessian_in_leaf: !expr paradox::p_dbl(lower = 1.0, upper = 100.0)
+  fijos:
+    boosting: "gbdt"
+    objective: "binary"
+    metric: "auc"
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth: -1
+    min_gain_to_split: 0
+    lambda_l1: 0.0
+    lambda_l2: 0.0
+    max_bin: 31
+    num_threads: 6
+    bagging_fraction: 1.0
+    pos_bagging_fraction: 1.0
+    neg_bagging_fraction: 1.0
+    is_unbalance: FALSE
+    scale_pos_weight: 1.0
+    drop_rate: 0.1
+    max_drop: 50
+    skip_drop: 0.5
+    extra_trees: FALSE
+    early_stopping: 0
+    min_data_in_leaf: 0
+    feature_fraction: 0.50
+    feature_fraction_bynode: 1.0
+    learning_rate: 0.005
+    num_iterations: 32
+    num_leaves: 32
+    min_sum_hessian_in_leaf: 1.0e-06
+
+notify: "https://ntfy.sh/isa_dmeyf"
